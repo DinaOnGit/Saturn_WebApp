@@ -13,21 +13,24 @@ const avatar = document.querySelector('.postbox-avatar')
 
 // console.log(inputBox, textBox, emoji, counter, button, feed, emptyMessage, currentUser, avatar);
 
-//counter function
-textBox.addEventListener ( 'input', function () {
-    counter.textContent = textBox.value.length + ' / 280';
-    //launch button greyed out
 if (textBox.value.length === 0) {
-
     button.disabled = true;
 }
 else { 
     button.disabled = false;
-    
 }
+
+//counter function
+textBox.addEventListener ( 'input', function () {
+    counter.textContent = textBox.value.length + ' / 280';
+    //launch button greyed out
+    if (textBox.value.length === 0) {
+        button.disabled = true;
+    }
+    else { 
+        button.disabled = false;
+    }
 });
-
-
 
 //emoji selection
 let selectedButton='';
@@ -37,12 +40,17 @@ emoji.forEach(function (b) {
 b.classList.remove ('is-selected');
 });
 button.classList.add('is-selected');
-});
 selectedButton = button.dataset.mood;
 });
+});
 
+//removed the default behavior of launch button
+inputBox.addEventListener('submit', function (event) {
+    event.preventDefault();
 
+});
 
+//package the 
 
 
 // async function fetchChirps() {
