@@ -181,19 +181,15 @@
   
       <section id="postbox-input">
   <div class="postbox-column">
-  
-    <!-- ========== PART 1: THE POSTBOX (where you write) ========== -->
+
         <section class="postbox">
           <form id="post-form">
-  
-            <!-- "Posting as Jane Bond" row -->
+
             <div class="postbox-user">
-              <!-- Swap the src for your team's real avatar image -->
               <img class="postbox-avatar" src="https://i.pravatar.cc/80?img=47" alt="">
               <p class="postbox-user-text">Posting as <strong id="current-user">Jane Bond</strong></p>
             </div>
   
-            <!-- The writing area -->
             <textarea
               id="post-text"
               class="postbox-textarea"
@@ -203,10 +199,13 @@
             ></textarea>
   
             <div class="postbox-footer">
-              <!-- JavaScript will update this number later -->
               <span id="char-count" class="char-count">0 / 280</span>
+
+              <label class="anon-toggle">
+                <input type="checkbox" id="anonymous">
+                Post anonymously
+              </label>
   
-              <!-- Mood buttons. type="button" stops them from sending the form -->
               <div class="moods">
                 <button type="button" class="mood" data-mood="😊" aria-label="Happy">😊</button>
                 <button type="button" class="mood" data-mood="😐" aria-label="Neutral">😐</button>
@@ -214,9 +213,8 @@
                 <button type="button" class="mood" data-mood="🤪" aria-label="Silly">🤪</button>
               </div>
   
-              <!-- The Launch button: text + orange round rocket -->
               <button type="submit" id="post-button" class="launch">
-          
+                <span class="launch-text">Launch</span>
                 <span class="launch-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
@@ -231,18 +229,12 @@
           </form>
         </section>
   
-  
-        <!-- ========== PART 2: THE FEED (posts that have been posted) ========== -->
         <section class="feed">
   
-          <!-- Shown when there are no posts yet. JavaScript will show/hide it later. -->
           <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>
   
-          <!-- JavaScript will put new posts inside this list -->
           <ul id="post-list" class="post-list">
-  
-            <!-- EXAMPLE POSTS: only here so you can see the styling.
-                 Delete them once JavaScript is adding real posts. -->
+
   
             <li class="post">
               <img class="avatar" src="https://i.pravatar.cc/120?img=45" alt="">
@@ -293,7 +285,6 @@
                 </div>
                 <p class="post-text">Anyone else getting a 400 when posting without a name? It says author_name is required.</p>
                 <div class="post-footer">
-                  <!-- A tag that sits on its own, bottom left -->
                   <span class="tag tag-blue tag-label">#HELP</span>
                   <span class="orbits">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
