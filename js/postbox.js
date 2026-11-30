@@ -9,15 +9,58 @@ const emptyMessage = document.querySelector('#empty-message');
 const currentUser = document.querySelector('#current-user');
 const avatar = document.querySelector('.postbox-avatar');
 const anonymousBox = document.querySelector('#anonymous');
+const feedState = document.querySelector('#feed-state');
+
+//changing avatar and name according to who signed in
+let myName = 'Jane Bond';      
+let myAvatar = avatar.src;   
+
+// someone signs in right now: Tai's code sends this message
+document.addEventListener('saturn:signin', function (event) {
+    useSession(event.detail);
+});
+
+// the page reloads: Tai saved the person in localStorage
+function loadSavedSession() {
+    const savedText = localStorage.getItem('saturn:session');
+    if (savedText === null) {
+        return null;
+    }
+    return JSON.parse(savedText);
+}
+
+function useSession(session) {
+    if (session === null) {
+        return;   // nobody signed in yet
+    }
+
+    if (session.method === 'github') {
+        showUser(session.profile.name, session.profile.avatarUrl);
+        anonymousBox.checked = false;
+        anonymousBox.disabled = false;
+    }
+
+    if (session.method === 'anonymous') {
+        anonAvatar = randomAnonAvatar();
+        showUser('Anonymous', anonAvatar);
+        anonymousBox.checked = true;
+        anonymousBox.disabled = true;
+    }
+}
+
+
+function showUser(name, photo) {
+    myName = name;
+    myAvatar = photo;
+    currentUser.textContent = name;   // the name after "Posting as"
+    avatar.src = photo;               // the small round photo
+}
 
 const ANON_AVATARS = [
     'images/anon-1.svg',
     'images/anon-2.svg',
     'images/anon-3.svg'
 ];
-
-const realName = currentUser.textContent;
-const realAvatar = avatar.src;
 
 const POSTS_PER_PAGE = 7;
 
@@ -26,6 +69,13 @@ let allChirps = [];
 let shownCount = 0;
 let anonAvatar = '';
 
+//mood selection
+const MOOD_EMOJI = {
+    Positive: '😊',
+    Neutral: '😐',
+    Negative: '😤',
+    Chaotic: '🤪'
+};
 
 const loadMoreButton = document.createElement('button');
 loadMoreButton.type = 'button';
@@ -80,11 +130,10 @@ anonymousBox.addEventListener('change', function () {
         currentUser.textContent = 'Anonymous';
         avatar.src = anonAvatar;
     } else {
-        currentUser.textContent = realName;
-        avatar.src = realAvatar;
+        currentUser.textContent = myName;
+        avatar.src = myAvatar;
     }
 });
-
 
 
 function safe(text) {
@@ -113,7 +162,12 @@ function pickAvatarFor(id) {
 function loading(state) {
     button.disabled = state;
     textBox.disabled = state;
-    anonymousBox.disabled = state;
+    // someone who signed in as Anonymous can't untick the box (they have no GitHub name)
+    if (myName === 'Anonymous') {
+        anonymousBox.disabled = true;
+    } else {
+        anonymousBox.disabled = state;
+    }
 }
 
 
@@ -132,7 +186,6 @@ async function fetchChirps() {
         console.error(error);
     }
 }
-
 
 
 function showMore() {
@@ -160,7 +213,10 @@ function renderCard(chirp) {
 
     const name = is_anonymous ? 'Anonymous' : author_name;
     const photo = author_avatar || pickAvatarFor(id);
-    const mood = sentiment ? ' · ' + sentiment : '';
+    // the server stores the mood as a word: turn it back into its emoji (empty if there is none)
+    const moodHTML = MOOD_EMOJI[sentiment]
+        ? `<span class="post-mood" role="img" aria-label="Mood: ${sentiment}" title="${sentiment}">${MOOD_EMOJI[sentiment]}</span>`
+        : '';
     const tagHTML = tag ? `<span class="tag tag-blue tag-label">#${safe(tag)}</span>` : '';
 
     li.innerHTML = `
@@ -168,7 +224,8 @@ function renderCard(chirp) {
         <div class="post-body">
             <div class="post-header">
                 <span class="post-name">${safe(name)}</span>
-                <span class="post-meta">${timeAgo(created_at)}${mood}</span>
+                ${moodHTML}
+                <span class="post-meta">${timeAgo(created_at)}</span>
             </div>
             <p class="post-text">${safe(content)}</p>
             <div class="post-footer">
@@ -219,15 +276,13 @@ inputBox.addEventListener('submit', async function (event) {
     const content = textBox.value.trim();
     if (!content) return;     
 
-    
     const foundTag = content.match(/#\w+/);
 
-   
     const isAnonymous = anonymousBox.checked;
 
     const newChirp = {
-        author_name: isAnonymous ? 'Anonymous' : realName.trim(),   
-        author_avatar: isAnonymous ? anonAvatar : realAvatar,
+        author_name: isAnonymous ? 'Anonymous' : myName,
+        author_avatar: isAnonymous ? anonAvatar : myAvatar,
         content: content,
         sentiment: selectedButton || undefined,
         tag: foundTag ? foundTag[0].slice(1) : undefined,
@@ -268,4 +323,6 @@ inputBox.addEventListener('submit', async function (event) {
     }
 });
 
-fetchChirps();  
+// ===== START: these lines RUN things, so they go last =====
+useSession(loadSavedSession());   // who is signed in? (needs everything above to exist)
+fetchChirps();                    // get the posts
