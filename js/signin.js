@@ -22,6 +22,8 @@ const notMeBtn = document.getElementById("not-me");
 const enterBtn = document.getElementById("enter-saturn");
 const userNameInsert = document.getElementById("user-name-insert");
 
+const disconnectButton = document.getElementById("disconnectButton");
+
 let foundProfile = null;   // the account from the last successful lookup
 const USERNAME_KEY = "saturn:session";
 let session = loadSession();

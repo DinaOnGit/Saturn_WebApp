@@ -8,7 +8,6 @@ const searchClose = document.getElementById("searchClose");
 
 const accountButton = document.getElementById("accountButton");
 const dropdown = document.getElementById("dropdown");
-const disconnectButton = document.getElementById("disconnectButton");
 
 // Show search bar when icon is clicked
 function openSearch() {
