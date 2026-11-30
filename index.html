@@ -106,10 +106,10 @@
        css/topnav.css + js/topnav.js
        Figma: https://www.figma.com/design/Hzs0J7b7mb54IQt1WeAd8m/Saturn?node-id=2038-786
        ========================================================= -->
-  <div class="page">
+ <div class="page">
     <header id="topnav">
       <div class="navbar">
-        <!-- Left Logo and Title -->
+        <!-- logo and title -->
         <div class="logo">
           <img
             src="images/saturn-logo.svg"
@@ -120,14 +120,14 @@
           <span>Saturn</span>
         </div>
 
-        <!-- Right Search,Status, and Account -->
+        <!-- Search, Status, and Account -->
         <div class="right">
-          <!-- Search Icon (visible at start) -->
+          <!-- Search Icon -->
           <button id="searchButton" class="search-button" type="button">
             🔍
           </button>
 
-          <!-- Search Bar (hidden until search icon is clicked) -->
+          <!-- Search Bar  -->
           <div id="searchBox" class="search-box hidden">
             <span>🔍</span>
             <input
@@ -150,21 +150,24 @@
           <div class="account">
             <button id="accountButton" class="account-button" type="button">
               <img
-                src="images/sample-avatar-jane.jpg"
+                id="navAvatar"
+                src="images/icon-anonymous.svg"
                 class="avatar"
-                alt="Jane Bond"
+                alt="User avatar"
               />
-              <span>Jane Bond ▾</span>
+              <span id="navName">Anonymous</span>
+              <span>▾</span>
             </button>
 
             <div id="dropdown" class="dropdown hidden">
               <img
-                src="images/sample-avatar-jane.jpg"
+                id="dropdownAvatar"
+                src="images/icon-anonymous.svg"
                 class="avatar-big"
-                alt="Jane Bond"
+                alt="User avatar"
               />
-              <h3>Jane Bond</h3>
-              <p>@jane-bond</p>
+              <h3 id="dropdownName">Anonymous</h3>
+              <p id="dropdownHandle">@anonymous</p>
               <button
                 id="disconnectButton"
                 class="disconnect-button"
