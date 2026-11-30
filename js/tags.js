@@ -106,3 +106,8 @@ showAll.addEventListener("click", function () {            // when it's clicked:
   document.querySelector("#tag-bar").hidden = true;        // hide the bar again
   fetchChirps();                                           // no tag → all posts
 });
+
+// Saturn does the same as "Show all posts"
+document.querySelector(".saturn").addEventListener("click", function () {
+  showAll.click();
+});
