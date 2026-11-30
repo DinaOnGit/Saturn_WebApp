@@ -36,12 +36,6 @@ function closeDropdownOutside(event) {
   }
 }
 
-// Disconnect GitHub button
-function disconnectGitHub() {
-  alert("GitHub disconnected");
-  dropdown.classList.add("hidden");
-}
-
 // Connect functions to button clicks
 searchButton.addEventListener("click", openSearch);
 searchClose.addEventListener("click", closeSearch);
