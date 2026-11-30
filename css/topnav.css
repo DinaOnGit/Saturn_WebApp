@@ -117,7 +117,9 @@
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: none;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 #topnav .dropdown {
