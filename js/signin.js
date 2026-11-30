@@ -23,7 +23,45 @@ const enterBtn = document.getElementById("enter-saturn");
 const userNameInsert = document.getElementById("user-name-insert");
 
 let foundProfile = null;   // the account from the last successful lookup
-let isSignedIn = false;    // replace with your real session check
+const USERNAME_KEY = "saturn:session";
+let session = loadSession();
+let isSignedIn = Boolean(session);
+
+function saveSession(session){
+  try{
+    localStorage.setItem("saturn:session", JSON.stringify(session));
+  }catch (error){
+    console.error("Could not save session:", error);
+  }
+}
+
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(USERNAME_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch{
+      return null;
+    }
+}
+
+function restoreSession() {
+  if (!session) return;
+
+  if (session.method === "github" && session.profile) {
+    const profile = session.profile;
+
+    userNameInsert.textContent =
+      profile.name.split(" ")[0];
+
+    console.log("Welcome back:", profile.name);
+  }
+
+  if (session.method === "anonymous") {
+    console.log("Welcome back, anonymous user!");
+  }
+}
+
+restoreSession();
 
 
 // ---------- Modal ----------
@@ -44,13 +82,19 @@ function emitSignIn(detail) {
 
 // When a sign-in succeeds, close the modal.
 document.addEventListener("saturn:signin", (event) => {
+  session = event.detail;
   isSignedIn = true;
+
+  saveSession(session);
+
   console.log("Signed in:", event.detail);   // connect your real session logic here
   closeSignin();
 });
 
 // Show the modal on load only if the user isn't signed in yet.
-if (!isSignedIn) openSignin();
+if (!isSignedIn) {
+  openSignin();
+}
 
 // ---------- UI helpers ----------
 function setNote(message, isError) {
@@ -162,5 +206,11 @@ notMeBtn.addEventListener("click", () => {
 });
 
 enterBtn.addEventListener("click", () => {
-  if (foundProfile) emitSignIn({ method: "github", profile: foundProfile });
+  if (foundProfile) {
+    emitSignIn({ 
+      method: "github", 
+      profile: foundProfile 
+    });
+  }
 });
+

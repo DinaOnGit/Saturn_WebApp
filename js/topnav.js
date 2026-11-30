@@ -48,4 +48,3 @@ searchButton.addEventListener("click", openSearch);
 searchClose.addEventListener("click", closeSearch);
 accountButton.addEventListener("click", toggleDropdown);
 document.addEventListener("click", closeDropdownOutside);
-disconnectButton.addEventListener("click", disconnectGitHub);
