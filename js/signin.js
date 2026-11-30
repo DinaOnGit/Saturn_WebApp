@@ -76,6 +76,7 @@ function logout() {
   isSignedIn = false;
 
   openSignin();
+  showChoose()
 }
 
 
