@@ -1,3 +1,5 @@
+import { fetchChirps } from "./postbox.js";   // borrow Faryal's "load the feed" function
+
 // tags.js · Part 4 · Dina · Top tags today and the tag pills
 //
 // What this file does:
@@ -74,3 +76,19 @@ async function loadTags() {
 }
 
 loadTags();
+
+// STEP 5 · Click a moon → show only that tag's posts
+const moons = document.querySelectorAll(".moon");          // all 3 moon buttons
+
+moons.forEach(function (moon) {
+  moon.addEventListener("click", function () {              // when a moon is clicked:
+    const tag = moon.textContent.replace("#", "").trim();   // read its tag: "#FED28" → "FED28"
+    
+    moons.forEach(function (otherMoon) {                    // take the ring off all moons…
+        otherMoon.classList.remove("is-active");
+    });
+    moon.classList.add("is-active");                        // …and put it on this one
+
+    fetchChirps(tag);                                       // reload the feed with only that tag
+  });
+});

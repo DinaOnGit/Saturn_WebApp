@@ -136,3 +136,13 @@
 	font: var(--type-09-small);
 	color: var(--text-muted);
 }
+
+/* The moon that is filtering the feed right now */
+.moon.is-active {
+  outline: 2px solid var(--text-primary);    /* a white ring round the moon */
+  outline-offset: 3px;                       /* a little gap between moon and ring */
+}
+
+.moon.is-active .moon-tag {
+  color: var(--text-primary);                /* its tag turns bright too */
+}
