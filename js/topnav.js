@@ -1,9 +1,7 @@
 // topnav.js · Part 2 · Abdullah · Top nav
 // Your JavaScript goes here.
 //  Get the elements from the HTML
-// Select search and dropdown elements
-const searchButton = document.getElementById("searchButton");
-const searchBox = document.getElementById("searchBox");
+// Search input and clear button
 const searchInput = document.getElementById("searchInput");
 const searchClose = document.getElementById("searchClose");
 
@@ -51,17 +49,10 @@ document.addEventListener("saturn:signin", function (event) {
 });
 
 //  SShow search bar when search icon is clicked
-function openSearch() {
-  searchButton.classList.add("hidden");
-  searchBox.classList.remove("hidden");
-  searchInput.focus();
-}
-
-// Hide search bar and show search icon when X is clicked
-function closeSearch() {
-  searchInput.value = "";
-  searchBox.classList.add("hidden");
-  searchButton.classList.remove("hidden");
+// Clear text when clicking X
+function clearSearch() {
+searchInput.value = "";
+searchInput.focus();
 }
 
 // Open or colse the account dropdown
@@ -83,8 +74,7 @@ function handleDisconnectClick() {
 }
 
 // Connect functions to events
-searchButton.addEventListener("click", openSearch);
-searchClose.addEventListener("click", closeSearch);
+searchClose.addEventListener("click", clearSearch);
 accountButton.addEventListener("click", toggleDropdown);
 document.addEventListener("click", closeDropdownOutside);
 disconnectButton.addEventListener("click", handleDisconnectClick);
