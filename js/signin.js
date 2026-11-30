@@ -50,8 +50,12 @@ function restoreSession() {
   if (session.method === "github" && session.profile) {
     const profile = session.profile;
 
-    userNameInsert.textContent =
-      profile.name.split(" ")[0];
+    userNameInsert.textContent = profile.name.split(" ")[0];
+
+    // Restore profile information
+    profileAvatar.src = profile.avatarUrl;
+    profileName.textContent = profile.name;
+    profileHandle.textContent = `@${profile.login}`;
 
     console.log("Welcome back:", profile.name);
   }
