@@ -11,6 +11,51 @@ const avatar = document.querySelector('.postbox-avatar');
 const anonymousBox = document.querySelector('#anonymous');
 const feedState = document.querySelector('#feed-state');
 
+//changing avatar and name according to who signed in
+let myName = 'Jane Bond';      
+let myAvatar = avatar.src;   
+
+// someone signs in right now: Tai's code sends this message
+document.addEventListener('saturn:signin', function (event) {
+    useSession(event.detail);
+});
+
+// the page reloads: Tai saved the person in localStorage
+function loadSavedSession() {
+    const savedText = localStorage.getItem('saturn:session');
+    if (savedText === null) {
+        return null;
+    }
+    return JSON.parse(savedText);
+}
+
+useSession(loadSavedSession());
+
+function useSession(session) {
+    if (session === null) {
+        return;   // nobody signed in yet
+    }
+
+    if (session.method === 'github') {
+        showUser(session.profile.name, session.profile.avatarUrl);
+    }
+
+    if (session.method === 'anonymous') {
+        anonAvatar = randomAnonAvatar();
+        showUser('Anonymous', anonAvatar);
+        anonymousBox.checked = true;
+        anonymousBox.disabled = true;
+    }
+}
+
+
+function showUser(name, photo) {
+    myName = name;
+    myAvatar = photo;
+    currentUser.textContent = name;   // the name after "Posting as"
+    avatar.src = photo;               // the small round photo
+}
+
 const ANON_AVATARS = [
     'images/anon-1.svg',
     'images/anon-2.svg',
