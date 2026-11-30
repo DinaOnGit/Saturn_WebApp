@@ -93,19 +93,23 @@
   position: relative;
 }
 
+/* User profile button */
 #topnav .account-button {
   display: flex;
   align-items: center;
   gap: 10px;
   height: 52px;
   padding: 0 16px 0 6px;
-  border-radius: 26px;
-  border: 2px solid #b79cff;
-  background: #12161d;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: var(--type-05-name);
   cursor: pointer;
+}
+
+#topnav .account-button:hover {
+  border-color: var(--text-muted);
 }
 
 #topnav .avatar {
