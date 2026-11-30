@@ -63,6 +63,15 @@ function restoreSession() {
 
 restoreSession();
 
+function logout() {
+  localStorage.removeItem(USERNAME_KEY);
+
+  session = null;
+  isSignedIn = false;
+
+  openSignin();
+}
+
 
 // ---------- Modal ----------
 function openSignin() {
@@ -214,3 +223,7 @@ enterBtn.addEventListener("click", () => {
   }
 });
 
+disconnectButton.addEventListener("click", () => {
+logout();
+
+});
