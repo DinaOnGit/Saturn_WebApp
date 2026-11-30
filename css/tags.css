@@ -139,10 +139,15 @@
 
 /* The moon that is filtering the feed right now */
 .moon.is-active {
-  outline: 2px solid var(--text-primary);    /* a white ring round the moon */
-  outline-offset: 3px;                       /* a little gap between moon and ring */
+  outline: 2px solid;          /* a ring round the moon (colour comes below) */
+  outline-offset: 3px;         /* a little gap between moon and ring */
 }
 
+/* Each moon's ring is the moon's own colour */
+.moon-purple.is-active { outline-color: var(--accent-purple); }
+.moon-green.is-active  { outline-color: var(--accent-green); }
+.moon-blue.is-active   { outline-color: var(--accent-blue); }
+
 .moon.is-active .moon-tag {
-  color: var(--text-primary);                /* its tag turns bright too */
+  color: var(--text-primary);  /* its tag turns bright (white) */
 }
