@@ -8,7 +8,6 @@ const searchClose = document.getElementById("searchClose");
 
 const accountButton = document.getElementById("accountButton");
 const dropdown = document.getElementById("dropdown");
-const disconnectButton = document.getElementById("disconnectButton");
 
 // Show search bar when icon is clicked
 function openSearch() {
@@ -37,15 +36,8 @@ function closeDropdownOutside(event) {
   }
 }
 
-// Disconnect GitHub button
-function disconnectGitHub() {
-  alert("GitHub disconnected");
-  dropdown.classList.add("hidden");
-}
-
 // Connect functions to button clicks
 searchButton.addEventListener("click", openSearch);
 searchClose.addEventListener("click", closeSearch);
 accountButton.addEventListener("click", toggleDropdown);
 document.addEventListener("click", closeDropdownOutside);
-disconnectButton.addEventListener("click", disconnectGitHub);
