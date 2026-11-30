@@ -29,8 +29,6 @@ function loadSavedSession() {
     return JSON.parse(savedText);
 }
 
-useSession(loadSavedSession());
-
 function useSession(session) {
     if (session === null) {
         return;   // nobody signed in yet
@@ -38,6 +36,8 @@ function useSession(session) {
 
     if (session.method === 'github') {
         showUser(session.profile.name, session.profile.avatarUrl);
+        anonymousBox.checked = false;
+        anonymousBox.disabled = false;
     }
 
     if (session.method === 'anonymous') {
@@ -61,9 +61,6 @@ const ANON_AVATARS = [
     'images/anon-2.svg',
     'images/anon-3.svg'
 ];
-
-const realName = currentUser.textContent;
-const realAvatar = avatar.src;
 
 const POSTS_PER_PAGE = 7;
 
@@ -133,8 +130,8 @@ anonymousBox.addEventListener('change', function () {
         currentUser.textContent = 'Anonymous';
         avatar.src = anonAvatar;
     } else {
-        currentUser.textContent = realName;
-        avatar.src = realAvatar;
+        currentUser.textContent = myName;
+        avatar.src = myAvatar;
     }
 });
 
@@ -165,7 +162,12 @@ function pickAvatarFor(id) {
 function loading(state) {
     button.disabled = state;
     textBox.disabled = state;
-    anonymousBox.disabled = state;
+    // someone who signed in as Anonymous can't untick the box (they have no GitHub name)
+    if (myName === 'Anonymous') {
+        anonymousBox.disabled = true;
+    } else {
+        anonymousBox.disabled = state;
+    }
 }
 
 
@@ -279,8 +281,8 @@ inputBox.addEventListener('submit', async function (event) {
     const isAnonymous = anonymousBox.checked;
 
     const newChirp = {
-        author_name: isAnonymous ? 'Anonymous' : realName.trim(),   
-        author_avatar: isAnonymous ? anonAvatar : realAvatar,
+        author_name: isAnonymous ? 'Anonymous' : myName,
+        author_avatar: isAnonymous ? anonAvatar : myAvatar,
         content: content,
         sentiment: selectedButton || undefined,
         tag: foundTag ? foundTag[0].slice(1) : undefined,
@@ -321,5 +323,6 @@ inputBox.addEventListener('submit', async function (event) {
     }
 });
 
-fetchChirps();  
-
+// ===== START: these lines RUN things, so they go last =====
+useSession(loadSavedSession());   // who is signed in? (needs everything above to exist)
+fetchChirps();                    // get the posts
