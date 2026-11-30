@@ -176,7 +176,7 @@
     </header>
     <!-- ==================== END PART 2 · Abdullah ==================== -->
   
-  
+    <!-- ==================== Faryal part ==================== -->
     <main>
   
       <section id="postbox-input">
@@ -207,10 +207,10 @@
               </label>
   
               <div class="moods">
-                <button type="button" class="mood" data-mood="😊" aria-label="Happy">😊</button>
-                <button type="button" class="mood" data-mood="😐" aria-label="Neutral">😐</button>
-                <button type="button" class="mood" data-mood="😤" aria-label="Frustrated">😤</button>
-                <button type="button" class="mood" data-mood="🤪" aria-label="Silly">🤪</button>
+                <button type="button" class="mood" data-mood="Positive" aria-label="Mood: Positive">😊</button>
+                <button type="button" class="mood" data-mood="Neutral" aria-label="Mood: Neutral">😐</button>
+                <button type="button" class="mood" data-mood="Negative" aria-label="Mood: Negative">😤</button>
+                <button type="button" class="mood" data-mood="Chaotic" aria-label="Mood: Chaotic">🤪</button>
               </div>
   
               <button type="submit" id="post-button" class="launch">
@@ -301,7 +301,14 @@
         </section>
   
   </div>
+  <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>
+
+  <!-- FEED STATES: loading, error, empty. Filled in by postbox.js (showState) -->
+  <div id="feed-state" aria-live="polite"></div>
+
+  <ul id="post-list" class="post-list">
       </section>
+
   
       <!-- =========================================================
            PART 4 · TOP TAGS TODAY (orbit card + tag pills) · Dina
