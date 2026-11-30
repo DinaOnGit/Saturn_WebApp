@@ -9,6 +9,7 @@ const emptyMessage = document.querySelector('#empty-message');
 const currentUser = document.querySelector('#current-user');
 const avatar = document.querySelector('.postbox-avatar');
 const anonymousBox = document.querySelector('#anonymous');
+const feedState = document.querySelector('#feed-state');
 
 const ANON_AVATARS = [
     'images/anon-1.svg',
@@ -26,6 +27,13 @@ let allChirps = [];
 let shownCount = 0;
 let anonAvatar = '';
 
+//mood selection
+const MOOD_EMOJI = {
+    Positive: '😊',
+    Neutral: '😐',
+    Negative: '😤',
+    Chaotic: '🤪'
+};
 
 const loadMoreButton = document.createElement('button');
 loadMoreButton.type = 'button';
@@ -86,7 +94,6 @@ anonymousBox.addEventListener('change', function () {
 });
 
 
-
 function safe(text) {
     const div = document.createElement('div');
     div.textContent = text;   
@@ -134,7 +141,6 @@ async function fetchChirps() {
 }
 
 
-
 function showMore() {
     const nextChirps = allChirps.slice(shownCount, shownCount + POSTS_PER_PAGE);
 
@@ -160,7 +166,10 @@ function renderCard(chirp) {
 
     const name = is_anonymous ? 'Anonymous' : author_name;
     const photo = author_avatar || pickAvatarFor(id);
-    const mood = sentiment ? ' · ' + sentiment : '';
+    // the server stores the mood as a word: turn it back into its emoji (empty if there is none)
+    const moodHTML = MOOD_EMOJI[sentiment]
+        ? `<span class="post-mood" role="img" aria-label="Mood: ${sentiment}" title="${sentiment}">${MOOD_EMOJI[sentiment]}</span>`
+        : '';
     const tagHTML = tag ? `<span class="tag tag-blue tag-label">#${safe(tag)}</span>` : '';
 
     li.innerHTML = `
@@ -168,7 +177,8 @@ function renderCard(chirp) {
         <div class="post-body">
             <div class="post-header">
                 <span class="post-name">${safe(name)}</span>
-                <span class="post-meta">${timeAgo(created_at)}${mood}</span>
+                ${moodHTML}
+                <span class="post-meta">${timeAgo(created_at)}</span>
             </div>
             <p class="post-text">${safe(content)}</p>
             <div class="post-footer">
@@ -219,10 +229,8 @@ inputBox.addEventListener('submit', async function (event) {
     const content = textBox.value.trim();
     if (!content) return;     
 
-    
     const foundTag = content.match(/#\w+/);
 
-   
     const isAnonymous = anonymousBox.checked;
 
     const newChirp = {
@@ -269,3 +277,4 @@ inputBox.addEventListener('submit', async function (event) {
 });
 
 fetchChirps();  
+
