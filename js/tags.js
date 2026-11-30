@@ -90,5 +90,19 @@ moons.forEach(function (moon) {
     moon.classList.add("is-active");                        // …and put it on this one
 
     fetchChirps(tag);                                       // reload the feed with only that tag
+
+    document.querySelector("#tag-bar-name").textContent = "#" + tag;  // write the tag in the bar
+    document.querySelector("#tag-bar").hidden = false;                // show the bar
   });
+});
+
+// STEP 6 · "Show all posts" → back to the whole feed
+const showAll = document.querySelector("#show-all");
+
+showAll.addEventListener("click", function () {            // when it's clicked:
+  moons.forEach(function (moon) {                          // take the ring off all moons
+    moon.classList.remove("is-active");
+  });
+  document.querySelector("#tag-bar").hidden = true;        // hide the bar again
+  fetchChirps();                                           // no tag → all posts
 });

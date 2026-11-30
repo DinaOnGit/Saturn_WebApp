@@ -151,3 +151,23 @@
 .moon.is-active .moon-tag {
   color: var(--text-primary);  /* its tag turns bright (white) */
 }
+
+/* Bar above the feed: "Showing #FED28 · Show all posts" */
+.tag-bar {
+  padding-bottom: var(--space-16);
+  font: var(--type-09-small);
+  color: var(--text-muted);
+}
+.tag-bar b {
+  color: var(--text-primary);
+}
+
+.show-all {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-orange);
+  cursor: pointer;
+}
