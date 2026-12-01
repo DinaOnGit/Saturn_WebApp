@@ -101,83 +101,86 @@
   <!-- ==================== END PART 1 · Tai ==================== -->
 
 
-  <!-- =========================================================
+    <!-- =========================================================
        PART 2 · TOP NAV · Abdullah
        css/topnav.css + js/topnav.js
        Figma: https://www.figma.com/design/Hzs0J7b7mb54IQt1WeAd8m/Saturn?node-id=2038-786
        ========================================================= -->
-  <div class="page">
-    <header id="topnav">
-      <div class="navbar">
-        <!-- Left Logo and Title -->
-        <div class="logo">
-          <img
-            src="images/saturn-logo.svg"
-            width="44"
-            height="44"
-            alt="Saturn logo"
-          />
-          <span>Saturn</span>
-        </div>
-
-        <!-- Right Search,Status, and Account -->
-        <div class="right">
-          <!-- Search Icon (visible at start) -->
-          <button id="searchButton" class="search-button" type="button">
-            🔍
-          </button>
-
-          <!-- Search Bar (hidden until search icon is clicked) -->
-          <div id="searchBox" class="search-box hidden">
-            <span>🔍</span>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Search posts or #tags"
+    <div class="page">
+      <header id="topnav">
+        <div class="navbar">
+          <!-- logo and title -->
+          <div class="logo">
+            <img
+              src="images/saturn-logo.svg"
+              width="44"
+              height="44"
+              alt="Saturn logo"
             />
-            <button id="searchClose" class="close-button" type="button">
-              ✕
-            </button>
+            <span>Saturn</span>
           </div>
 
-          <!-- Status -->
-          <div class="status">
-            <span class="dot"></span>
-            <span>Feed online</span>
-          </div>
-
-          <!-- Account Button and Dropdown -->
-          <div class="account">
-            <button id="accountButton" class="account-button" type="button">
+          <!-- Search, Status, and Account -->
+          <div class="right">
+            <!-- Search Icon -->
+            <!-- Search bar  -->
+            <div id="searchBox" class="search-box">
               <img
-                src="images/sample-avatar-jane.jpg"
-                class="avatar"
-                alt="Jane Bond"
-              />
-              <span>Jane Bond ▾</span>
-            </button>
-
-            <div id="dropdown" class="dropdown hidden">
-              <img
-                src="images/sample-avatar-jane.jpg"
-                class="avatar-big"
-                alt="Jane Bond"
-              />
-              <h3>Jane Bond</h3>
-              <p>@jane-bond</p>
-              <button
-                id="disconnectButton"
-                class="disconnect-button"
-                type="button"
-              >
-                Disconnect GitHub
+                src="images/icon-search.svg"
+                class="search-icon"
+                width="18"
+                height="18"
+                alt=""/>
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search posts or #tags" />
+              <button id="searchClose" class="close-button" type="button">
+                ✕
               </button>
+            </div>
+
+            <!-- Status -->
+            <div class="status">
+              <span class="dot"></span>
+              <span>Feed online</span>
+            </div>
+
+            <!-- Account Button and Dropdown -->
+            <div class="account">
+              <button id="accountButton" class="account-button" type="button">
+                <img
+                  id="navAvatar"
+                  src="images/icon-anonymous.svg"
+                  class="avatar"
+                  alt="User avatar"
+                />
+                <span id="navName">Anonymous</span>
+                <span>▾</span>
+              </button>
+
+              <div id="dropdown" class="dropdown hidden">
+                <img
+                  id="dropdownAvatar"
+                  src="images/icon-anonymous.svg"
+                  class="avatar-big"
+                  alt="User avatar"
+                />
+                <h3 id="dropdownName">Anonymous</h3>
+                <p id="dropdownHandle">@anonymous</p>
+                <button
+                  id="disconnectButton"
+                  class="disconnect-button"
+                  type="button"
+                >
+                  Disconnect GitHub
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
-    <!-- ==================== END PART 2 · Abdullah ==================== -->
+      </header>
+      <!-- ==================== END PART 2 · Abdullah ==================== -->
   
     <!-- ==================== Faryal part ==================== -->
     <main>
