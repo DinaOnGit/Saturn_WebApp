@@ -1,3 +1,5 @@
+import { fetchChirps } from "./postbox.js";   // borrow Faryal's "load the feed" function
+
 // tags.js · Part 4 · Dina · Top tags today and the tag pills
 //
 // What this file does:
@@ -74,3 +76,38 @@ async function loadTags() {
 }
 
 loadTags();
+
+// STEP 5 · Click a moon → show only that tag's posts
+const moons = document.querySelectorAll(".moon");          // all 3 moon buttons
+
+moons.forEach(function (moon) {
+  moon.addEventListener("click", function () {              // when a moon is clicked:
+    const tag = moon.textContent.replace("#", "").trim();   // read its tag: "#FED28" → "FED28"
+    
+    moons.forEach(function (otherMoon) {                    // take the ring off all moons…
+        otherMoon.classList.remove("is-active");
+    });
+    moon.classList.add("is-active");                        // …and put it on this one
+
+    fetchChirps(tag);                                       // reload the feed with only that tag
+
+    document.querySelector("#tag-bar-name").textContent = "#" + tag;  // write the tag in the bar
+    document.querySelector("#tag-bar").hidden = false;                // show the bar
+  });
+});
+
+// STEP 6 · "Show all posts" → back to the whole feed
+const showAll = document.querySelector("#show-all");
+
+showAll.addEventListener("click", function () {            // when it's clicked:
+  moons.forEach(function (moon) {                          // take the ring off all moons
+    moon.classList.remove("is-active");
+  });
+  document.querySelector("#tag-bar").hidden = true;        // hide the bar again
+  fetchChirps();                                           // no tag → all posts
+});
+
+// Saturn does the same as "Show all posts"
+document.querySelector(".saturn").addEventListener("click", function () {
+  showAll.click();
+});

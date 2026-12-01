@@ -283,6 +283,11 @@ font: var(--type-05-name);
 color: var(--text-primary);
 }
 
+.post-mood {
+  font-size: 15px;
+  line-height: 1;
+}
+
 .post-meta {
 font: var(--type-07-meta);
 color: var(--text-muted);
