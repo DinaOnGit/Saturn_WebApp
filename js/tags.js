@@ -82,16 +82,18 @@ const moons = document.querySelectorAll(".moon");          // all 3 moon buttons
 
 moons.forEach(function (moon) {
   moon.addEventListener("click", function () {              // when a moon is clicked:
-    const tag = moon.textContent.replace("#", "").trim();   // read its tag: "#FED28" → "FED28"
+    let tag = moon.textContent.replace("#", "").trim();   //  "#FED28" → "FED28"
     
-    moons.forEach(function (otherMoon) {                    // take the ring off all moons…
+    if (tag !== "FED28") { tag = tag.toLowerCase(); } // most people typed tags in lowercase (FED28 in capitals)
+    
+    moons.forEach(function (otherMoon) {
         otherMoon.classList.remove("is-active");
     });
     moon.classList.add("is-active");                        // …and put it on this one
 
     fetchChirps(tag);                                       // reload the feed with only that tag
 
-    document.querySelector("#tag-bar-name").textContent = "#" + tag;  // write the tag in the bar
+    document.querySelector("#tag-bar-name").textContent = "#" + tag.toUpperCase();  // write the tag in the bar with #
     document.querySelector("#tag-bar").hidden = false;                // show the bar
   });
 });
