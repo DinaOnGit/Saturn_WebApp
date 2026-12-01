@@ -136,3 +136,38 @@
 	font: var(--type-09-small);
 	color: var(--text-muted);
 }
+
+/* The moon that is filtering the feed right now */
+.moon.is-active {
+  outline: 2px solid;          /* a ring round the moon (colour comes below) */
+  outline-offset: 3px;         /* a little gap between moon and ring */
+}
+
+/* Each moon's ring is the moon's own colour */
+.moon-purple.is-active { outline-color: var(--accent-purple); }
+.moon-green.is-active  { outline-color: var(--accent-green); }
+.moon-blue.is-active   { outline-color: var(--accent-blue); }
+
+.moon.is-active .moon-tag {
+  color: var(--text-primary);  /* its tag turns bright (white) */
+}
+
+/* Bar above the feed: "Showing #FED28 · Show all posts" */
+.tag-bar {
+  padding-bottom: var(--space-16);
+  font: var(--type-09-small);
+  color: var(--text-muted);
+}
+.tag-bar b {
+  color: var(--text-primary);
+}
+
+.show-all {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-orange);
+  cursor: pointer;
+}
