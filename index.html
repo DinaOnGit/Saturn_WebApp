@@ -244,7 +244,22 @@
           </p>
 
           <!-- PART 4 · FEED STATES · Dina · loading and error messages (css/feed.css + js/feed.js) -->
-          <div id="feed-state" class="feed-state" role="status"></div>
+          <div id="feed-state" class="feed-state">
+
+            <!-- Loading State -->
+            <div id="feed-loading" class="feed-loading" role="status" hidden>
+              <img src="images/saturn-loader.svg" alt="" width="84" height="84">
+              <p>Loading the class feed…</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="feed-error" class="feed-error" role="alert" hidden>
+              <h2>The feed didn't load</h2>
+              <p>Saturn couldn't reach the class feed. Check your connection and try again.</p>
+              <button type="button" id="feed-retry" class="feed-retry">Try again</button>
+            </div>
+
+          </div>
           <!-- PART 4 · END OF FEED STATES · Dina · loading and error messages (css/feed.css + js/feed.js) -->
   
           <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>

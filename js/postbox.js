@@ -1,3 +1,4 @@
+import { showState } from "./feed.js";
 const url = `https://hyperchirp.vercel.app/api/chirps`;
 const inputBox = document.querySelector('#post-form');
 const textBox = document.querySelector('#post-text');
@@ -171,7 +172,9 @@ function loading(state) {
 }
 
 
-export async function fetchChirps(tag) {         // tag = the moon that was clicked (or nothing)
+export async function fetchChirps(tag) {         // tag = the moon that was clicked
+    showState("loading");
+    loadMoreButton.hidden = true;
     try {
         let address = url;                       // start with the normal address (all posts)
         if (tag) {                               // if someone clicked a moon…
@@ -185,9 +188,11 @@ export async function fetchChirps(tag) {         // tag = the moon that was clic
         shownCount = 0;                       
         emptyMessage.hidden = allChirps.length > 0;
 
-        showMore();                           
+        showMore();
+        showState("posts");                           
     } catch (error) {
         console.error(error);
+        showState("error");
     }
 }
 

@@ -1,2 +1,37 @@
-/* feed.css · Part 4 · Dina · Feed states: loading, error, empty
-   Your CSS and your media queries go here. */
+/* feed.css · Part 4 · Dina · Feed states: loading and error */
+
+/* Loading and error */
+.feed-loading,
+.feed-error {
+  text-align: center;
+  padding: var(--space-32);
+  color: var(--text-muted);
+}
+
+/* Saturn */
+.feed-loading img {
+  display: block;
+  margin: 0 auto;
+}
+
+.feed-error h2 {
+  font: var(--type-02-heading);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-8);
+}
+
+.feed-error p {
+  font: var(--type-06-body);
+  color: var(--text-soft);
+  margin: 0 0 var(--space-16);
+}
+
+.feed-retry {
+  padding: 10px 20px;
+  font: inherit;
+  color: var(--text-primary);
+  background: none;
+  border: 1px solid;
+  border-radius: var(--radius-8);
+  cursor: pointer;
+}
