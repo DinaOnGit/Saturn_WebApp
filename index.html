@@ -239,6 +239,25 @@
             Showing <b id="tag-bar-name"></b> ·
             <button type="button" id="show-all" class="show-all">Show all posts</button>
           </p>
+
+          <!-- PART 4 · FEED STATES · Dina · loading and error messages (css/feed.css + js/feed.js) -->
+          <div id="feed-state" class="feed-state">
+
+            <!-- Loading State -->
+            <div id="feed-loading" class="feed-loading" role="status" hidden>
+              <img src="images/saturn-loader.svg" alt="" width="84" height="84">
+              <p>Loading the class feed…</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="feed-error" class="feed-error" role="alert" hidden>
+              <h2>The feed didn't load</h2>
+              <p>Saturn couldn't reach the class feed. Check your connection and try again.</p>
+              <button type="button" id="feed-retry" class="feed-retry">Try again</button>
+            </div>
+
+          </div>
+          <!-- PART 4 · END OF FEED STATES · Dina · loading and error messages (css/feed.css + js/feed.js) -->
   
           <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>
   
@@ -310,12 +329,6 @@
         </section>
   
   </div>
-  <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>
-
-  <!-- FEED STATES: loading, error, empty. Filled in by postbox.js (showState) -->
-  <div id="feed-state" aria-live="polite"></div>
-
-  <ul id="post-list" class="post-list">
       </section>
 
   
@@ -350,19 +363,6 @@
           </section>
       <!-- ==================== END TOP TAGS · Dina ==================== -->
   
-  
-      <!-- =========================================================
-           PART 4 · FEED STATES: LOADING, ERROR, EMPTY · Dina
-           css/feed.css + js/feed.js
-           Figma: https://www.figma.com/design/Hzs0J7b7mb54IQt1WeAd8m/Saturn?node-id=12-20
-           ========================================================= -->
-      <section id="feed-state">
-        <!-- Dina: your HTML here -->
-      </section>
-      <!-- ==================== END FEED STATES · Dina ==================== -->
-  
-      <section id="posts">
-      </section>
     </main>
   
   </div>

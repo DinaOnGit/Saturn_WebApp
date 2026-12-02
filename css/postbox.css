@@ -381,6 +381,10 @@ text-underline-offset: 4px;
 cursor: pointer;
 }
 
+.load-more[hidden] {
+  display: none;
+}
+
 .load-more:hover {
 color: var(--accent-purple);
 }
