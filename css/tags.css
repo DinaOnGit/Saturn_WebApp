@@ -12,6 +12,8 @@
 	background: var(--surface-card);
 	border: 1px solid var(--border-default);
 	border-radius: var(--radius-16);
+	overflow: hidden;   /* the rotating plates' corners can't push the page wider */
+	
 }
 
 /* ---------- The title ---------- */
@@ -171,3 +173,9 @@
   color: var(--accent-orange);
   cursor: pointer;
 }
+
+@media (max-width: 999px) {
+	#top-tags {
+	  width: 100%;
+	}
+  }
