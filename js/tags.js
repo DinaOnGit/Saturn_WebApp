@@ -57,17 +57,22 @@ async function loadTags() {
     const moonLabel3 = document.querySelector(".plate-3 .moon-tag");   // the name tag on moon 3
 
     moonLabel1.textContent = "#" + moon1;           // write "#FED28" on moon 1
+    document.querySelector(".pill-1").textContent = "#" + moon1; //write #FED28 on pill 1
 
-    if (moon2) {                                    // is there a busiest tag?
-      moonLabel2.textContent = "#" + moon2;         // yes → write it on moon 2
+    if (moon2) {                                    // is there a busy tag?
+      moonLabel2.textContent = "#" + moon2;         // yes → write that tag on moon 2
+      document.querySelector(".pill-2").textContent = "#" + moon2;    // yes → same tag on pill 2
     } else {
       document.querySelector(".plate-2").style.display = "none";   // no → hide moon 2
+      document.querySelector(".pill-2").hidden = true;            // no  → hide pill 2
     }
 
-    if (moon3) {                                    // is there a 2nd busiest tag?
+    if (moon3) {                                    // is there a 2nd busy tag?
       moonLabel3.textContent = "#" + moon3;         // yes → write it on moon 3
+      document.querySelector(".pill-3").textContent = "#" + moon3;    // yes → same tag on pill 3
     } else {
       document.querySelector(".plate-3").style.display = "none";   // no → hide moon 3
+      document.querySelector(".pill-3").hidden = true;            // no  → hide pill 3
     }
 
   } catch (error) {
@@ -78,7 +83,7 @@ async function loadTags() {
 loadTags();
 
 // STEP 5 · Click a moon → show only that tag's posts
-const moons = document.querySelectorAll(".moon");          // all 3 moon buttons
+const moons = document.querySelectorAll(".moon, .pill");   // all moons and pills
 
 moons.forEach(function (moon) {
   moon.addEventListener("click", function () {              // when a moon is clicked:
@@ -95,6 +100,7 @@ moons.forEach(function (moon) {
 
     document.querySelector("#tag-bar-name").textContent = "#" + tag.toUpperCase();  // write the tag in the bar with #
     document.querySelector("#tag-bar").hidden = false;                // show the bar
+    document.querySelector(".pill-all").classList.remove("is-active");
   });
 });
 
@@ -105,11 +111,17 @@ showAll.addEventListener("click", function () {            // when it's clicked:
   moons.forEach(function (moon) {                          // take the ring off all moons
     moon.classList.remove("is-active");
   });
+  document.querySelector(".pill-all").classList.add("is-active");
   document.querySelector("#tag-bar").hidden = true;        // hide the bar again
   fetchChirps();                                           // no tag → all posts
 });
 
 // Saturn does the same as "Show all posts"
 document.querySelector(".saturn").addEventListener("click", function () {
+  showAll.click();
+});
+
+// "All posts" in the pills row does the same as "Show all posts"
+document.querySelector(".pill-all").addEventListener("click", function () {
   showAll.click();
 });
