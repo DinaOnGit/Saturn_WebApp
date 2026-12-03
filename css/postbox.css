@@ -200,9 +200,29 @@
 
 /* ---------- Small phones ---------- */
 @media (max-width: 639px) {
-  .moods { margin-right: var(--space-12); gap: 2px; }
-  .launch-text { display: none; }   /* only the rocket on small phones */
-  .anon-toggle { font-size: 12px; }
+  .postbox-footer {
+    flex-wrap: wrap;      /* allow two lines */
+    height: auto;
+    row-gap: 12px;
+  }
+
+  /* Line 1: "Post anonymously" alone */
+  .anon-toggle {
+    order: -1;            /* move it to the front, before the counter */
+    flex-basis: 100%;     /* take the full width, so the rest goes to line 2 */
+    margin-right: 0;      /* stop it pushing things around */
+    font-size: 12px;
+  }
+
+  /* Line 2: counter · moods · Launch */
+  .char-count { margin-right: var(--space-8); }
+  .moods { margin-right: 0; gap: 2px; }
+  .mood { width: 26px; height: 26px; font-size: 15px; }
+
+  .launch {
+    margin-left: auto;    /* push Launch to the right edge */
+    gap: 8px;
+  }
 }
 
 /* ---------- The list of posts ---------- */
@@ -376,6 +396,10 @@ text-underline-offset: 4px;
 cursor: pointer;
 }
 
+.load-more[hidden] {
+  display: none;
+}
+
 .load-more:hover {
 color: var(--accent-purple);
 }
@@ -387,3 +411,4 @@ color: var(--accent-purple);
 outline: 2px solid var(--accent-purple);
 outline-offset: 2px;
 }
+
