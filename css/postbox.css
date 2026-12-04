@@ -222,13 +222,6 @@
   .launch {
     margin-left: auto;    /* push Launch to the right edge */
     gap: 8px;
-  .moods { margin-right: var(--space-12); gap: 2px; }
-  .launch-text { display: none; }   /* only the rocket on small phones */
-  .anon-toggle { font-size: 12px; }
-  .postbox-footer {
-    flex-wrap: wrap;
-    height: auto;
-    row-gap: 8px;
   }
 }
 

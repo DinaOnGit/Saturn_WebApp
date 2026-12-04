@@ -12,6 +12,10 @@ const avatar = document.querySelector('.postbox-avatar');
 const anonymousBox = document.querySelector('#anonymous');
 const feedState = document.querySelector('#feed-state');
 
+document.addEventListener('saturn:retry-feed', function () {
+    fetchChirps();
+});
+
 //changing avatar and name according to who signed in
 let myName = 'Jane Bond';      
 let myAvatar = avatar.src;   

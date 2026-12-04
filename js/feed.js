@@ -1,7 +1,5 @@
 // feed.js · Part 4 · Dina · Feed states: loading and error
 
-import { fetchChirps } from "./postbox.js";
-
 const loadingBox = document.querySelector("#feed-loading");
 const errorBox = document.querySelector("#feed-error");
 const postList = document.querySelector("#post-list");
@@ -21,5 +19,5 @@ export function showState(state) {
   }
 
   document.querySelector("#feed-retry").addEventListener("click", function () {
-    fetchChirps();
+    document.dispatchEvent(new CustomEvent("saturn:retry-feed"));
   });
