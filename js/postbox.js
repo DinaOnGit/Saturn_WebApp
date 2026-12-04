@@ -68,6 +68,7 @@ const ANON_AVATARS = [
 ];
 
 const POSTS_PER_PAGE = 7;
+const MAX_LIKES = 20;   // a post can't get more likes than this
 
 let selectedButton = '';
 let allChirps = [];
@@ -255,6 +256,12 @@ function renderCard(chirp) {
     `;
 
     const likeButton = li.querySelector('.like-btn');
+
+    // already at the limit when the feed loads? switch the button off
+    if ((likes || 0) >= MAX_LIKES) {
+        likeButton.disabled = true;
+    }
+
     likeButton.addEventListener('click', () => {
         likeChirp(id, likeButton);
     });
@@ -266,8 +273,19 @@ function renderCard(chirp) {
 async function likeChirp(id, btn) {
     const count = btn.querySelector('.like-count');
 
+    // stop here if the post already has 20 likes
+    if (Number(count.textContent) >= MAX_LIKES) {
+        btn.disabled = true;
+        return;
+    }
+
     count.textContent = Number(count.textContent) + 1;
     btn.classList.add('is-liked');
+
+    // this click reached 20: switch the button off
+    if (Number(count.textContent) >= MAX_LIKES) {
+        btn.disabled = true;
+    }
 
 
     try {
@@ -277,6 +295,7 @@ async function likeChirp(id, btn) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
     } catch (error) {
         count.textContent = Number(count.textContent) - 1;
+        btn.disabled = false;   // the like failed, so it's below 20 again
         console.error(error);
     }
 }
