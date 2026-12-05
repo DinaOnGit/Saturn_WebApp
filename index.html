@@ -117,11 +117,16 @@
             <span>Saturn</span>
           </div>
 
-          <!-- Search, Status, and Account -->
-          <div class="right">
-            <!-- Search Icon -->
-            <!-- Search bar  -->
-            <div id="searchBox" class="search-box">
+<!-- Search, Status, and Account -->
+<div class="right">
+<!-- Mobile Search Icon Button (hidden on desktop) -->
+<button id="mobileSearchButton" class="mobile-search-button" type="button" aria-label="Open search">
+<img src="images/icon-search.svg" width="18" height="18" alt="" />
+</button>
+
+<!-- Search bar -->
+<div id="searchBox" class="search-box">
+
               <img
                 src="images/icon-search.svg"
                 class="search-icon"
@@ -153,7 +158,7 @@
                   alt="User avatar"
                 />
                 <span id="navName">Anonymous</span>
-                <span>▾</span>
+                <span class="arrow">▾</span>
               </button>
 
               <div id="dropdown" class="dropdown hidden">
