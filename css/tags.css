@@ -12,6 +12,8 @@
 	background: var(--surface-card);
 	border: 1px solid var(--border-default);
 	border-radius: var(--radius-16);
+	overflow: hidden;   /* the rotating plates' corners can't push the page wider */
+	
 }
 
 /* ---------- The title ---------- */
@@ -154,20 +156,77 @@
 
 /* Bar above the feed: "Showing #FED28 · Show all posts" */
 .tag-bar {
-  padding-bottom: var(--space-16);
-  font: var(--type-09-small);
-  color: var(--text-muted);
-}
-.tag-bar b {
-  color: var(--text-primary);
-}
+	padding-bottom: var(--space-16);
+	border-bottom: 1px solid var(--border-subtle);
+	margin-bottom: var(--space-16);
+	font: var(--type-06-body);
+	color: var(--text-primary);
+  }
+
+  .tag-bar b {
+	color: var(--text-primary);
+	font-weight: 800;
+  }
 
 .show-all {
   padding: 0;
+  margin-left: auto;
   background: none;
   border: 0;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--accent-orange);
   cursor: pointer;
 }
+
+/* ---------- Tag pills: tablet and phone only ---------- */
+.tag-pills { display: none; }             /* on desktop: hidden */
+
+.tag-pills-title {
+  font: var(--type-10-small-bold);
+  color: var(--accent-purple);
+  margin-left: auto;
+  letter-spacing: 0.1em;
+}
+
+.pill,
+.pill-all {
+  padding: 8px 14px;
+  font: var(--type-10-small-bold);
+  color: var(--text-soft);
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.pill-all { color: var(--text-soft); text-transform: uppercase; }
+.pill-all.is-active { border-color: var(--text-muted); background: rgb(201 209 220 / 0.08); }
+
+.pill-1 { color: var(--accent-purple); }
+.pill-2 { color: var(--accent-green); }
+.pill-3 { color: var(--accent-blue); }
+
+.pill-1.is-active { background: rgb(183 156 255 / 0.15); border-color: var(--accent-purple); }
+.pill-2.is-active { background: rgb(116 207 150 / 0.15); border-color: var(--accent-green); }
+.pill-3.is-active { background: rgb(125 192 232 / 0.15); border-color: var(--accent-blue); }
+
+@media (max-width: 999px) {
+	#top-tags { display: none; }            /* hide the orbit card */
+	.tag-bar  { display: none; }            /* hides the desktop bar "#FED28 · Show all posts */
+  
+	.tag-pills {
+	  display: flex;                        /* label and pills side by side */
+	  flex-wrap: wrap;                      /* if too wide, the rest moves to a new line */
+	  align-items: center;
+	  gap: var(--space-12);
+	  padding-bottom: var(--space-16);
+	}
+  }
+
+  @media (max-width: 639px) {
+	.tag-pills { gap: 4px; }
+	.pill, .pill-all { padding: 5px 6px; }
+	.tag-pills-title, .pill, .pill-all { font-size: 12px; }
+	.tag-pills-title { letter-spacing: 0; }
+  }

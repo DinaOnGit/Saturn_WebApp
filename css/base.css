@@ -83,7 +83,7 @@ body {
    Tablet and phone: one column. */
 main {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: var(--space-32);
   max-width: 992px;
   margin: 0 auto;
@@ -100,7 +100,7 @@ main {
 /* Tablet and phone: one column */
 @media (max-width: 999px) {
   main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); 
     max-width: 640px;
   }
 

@@ -1,3 +1,4 @@
+import { showState } from "./feed.js";
 const url = `https://hyperchirp.vercel.app/api/chirps`;
 const inputBox = document.querySelector('#post-form');
 const textBox = document.querySelector('#post-text');
@@ -10,6 +11,10 @@ const currentUser = document.querySelector('#current-user');
 const avatar = document.querySelector('.postbox-avatar');
 const anonymousBox = document.querySelector('#anonymous');
 const feedState = document.querySelector('#feed-state');
+
+document.addEventListener('saturn:retry-feed', function () {
+    fetchChirps();
+});
 
 //changing avatar and name according to who signed in
 let myName = 'Jane Bond';      
@@ -63,6 +68,7 @@ const ANON_AVATARS = [
 ];
 
 const POSTS_PER_PAGE = 7;
+const MAX_LIKES = 20;   // a post can't get more likes than this
 
 let selectedButton = '';
 let allChirps = [];
@@ -171,7 +177,9 @@ function loading(state) {
 }
 
 
-export async function fetchChirps(tag) {         // tag = the moon that was clicked (or nothing)
+export async function fetchChirps(tag) {         // tag = the moon that was clicked
+    showState("loading");
+    loadMoreButton.hidden = true;
     try {
         let address = url;                       // start with the normal address (all posts)
         if (tag) {                               // if someone clicked a moon…
@@ -185,9 +193,11 @@ export async function fetchChirps(tag) {         // tag = the moon that was clic
         shownCount = 0;                       
         emptyMessage.hidden = allChirps.length > 0;
 
-        showMore();                           
+        showMore();
+        showState("posts");                           
     } catch (error) {
         console.error(error);
+        showState("error");
     }
 }
 
@@ -246,6 +256,12 @@ function renderCard(chirp) {
     `;
 
     const likeButton = li.querySelector('.like-btn');
+
+    // already at the limit when the feed loads? switch the button off
+    if ((likes || 0) >= MAX_LIKES) {
+        likeButton.disabled = true;
+    }
+
     likeButton.addEventListener('click', () => {
         likeChirp(id, likeButton);
     });
@@ -257,8 +273,19 @@ function renderCard(chirp) {
 async function likeChirp(id, btn) {
     const count = btn.querySelector('.like-count');
 
+    // stop here if the post already has 20 likes
+    if (Number(count.textContent) >= MAX_LIKES) {
+        btn.disabled = true;
+        return;
+    }
+
     count.textContent = Number(count.textContent) + 1;
     btn.classList.add('is-liked');
+
+    // this click reached 20: switch the button off
+    if (Number(count.textContent) >= MAX_LIKES) {
+        btn.disabled = true;
+    }
 
 
     try {
@@ -268,6 +295,7 @@ async function likeChirp(id, btn) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
     } catch (error) {
         count.textContent = Number(count.textContent) - 1;
+        btn.disabled = false;   // the like failed, so it's below 20 again
         console.error(error);
     }
 }

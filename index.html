@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saturn</title>
   <link rel="icon" href="images/saturn-logo.svg" type="image/svg+xml">
 
@@ -33,70 +33,67 @@
        css/signin.css + js/signin.js
        Figma: https://www.figma.com/design/Hzs0J7b7mb54IQt1WeAd8m/Saturn?node-id=12-4
        ========================================================= -->
-<dialog id="modal-signin" aria-labelledby="welcome-title">
-  <section class="signin-page open">
-    <div id="signin">
-      <!-- Tai: your HTML here -->
-      
-      <img class="signin-saturn" src="images/saturn-logo-animated.svg" alt="Saturn">
-      
-        <h1 class="signin_title">Welcome to Saturn</h1>
-        <p class="signin_tagline">The class feed of tomorrow.</p>
-        <p class="signin_meta">Sign in to read, post and like with the class.</p>
-
-      <div class="signin_actions">
-        <button type="button" class="btn btn--primary" id="github-signin">
-          <img class="btn__icon" alt="github icon" src="images/icon-github.svg">
-          <span class="btn__text">
-            <span class="btn__title">Connect your GitHub</span>
-            <span class="btn__sub">Use your GitHub name and photo</span>
-          </span>
-        </button>
-
-        <button type="button" class="btn btn--secondary" id="anonymous-signin">
-          <img class="btn__icon" alt="Anonymous icon" src="images/icon-anonymous.svg">
-          <span class="btn__text">
-            <span class="btn__title">Post anonymously</span>
-            <span class="btn__sub">No name or photo, just Anonymous</span>
-          </span>
-        </button>
-      </div>
+       <dialog id="modal-signin" aria-labelledby="welcome-title">
+        <section>
+          <div id="signin">
     
-
-      <!-- View 2: GitHub username -->
-      <form class="username" id="view-username" hidden novalidate>
-        <label class="username__label" for="github-username">GitHub username</label>
-        <div class="username__field">
-          <span class="username__prefix">github.com/</span>
-          <input class="username__input" id="github-username" name="username" type="text"
-                autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
-                maxlength="39" aria-describedby="username-note">
-          <button type="submit" class="username__submit" id="find-me">
-            <img class="username__spinner" src="images/saturn-loader.svg" alt="" width="20" height="20" hidden>
-            <span class="username__submit-label">Find me</span>
-          </button>
-
-        </div>
-        <p class="username__note" id="username-note" aria-live="polite"
-          data-default="Saturn only reads your public GitHub name and profile photo.">
-          Saturn only reads your public GitHub name and profile photo.
-        </p>
-
-        <div class="profile" id="profile" hidden>
-          <img class="profile__avatar" id="profile-avatar" alt="" width="48" height="48">
-          <div class="profile__text">
-            <p class="profile__name" id="profile-name"></p>
-            <p class="profile__handle" id="profile-handle"></p>
+            <img class="signin-saturn" src="images/saturn-logo-animated.svg" alt="Saturn">
+    
+            <h1 class="signin_title" id="welcome-title">Welcome to Saturn</h1>
+            <p class="signin_tagline">The class feed of tomorrow.</p>
+            <p class="signin_meta">Sign in to read, post and like with the class.</p>
+    
+            <div class="signin_actions">
+              <button type="button" class="btn btn--primary" id="github-signin">
+                <img class="btn__icon" alt="github icon" src="images/icon-github.svg">
+                <span class="btn__text">
+                  <span class="btn__title">Connect your GitHub</span>
+                  <span class="btn__sub">Use your GitHub name and photo</span>
+                </span>
+              </button>
+    
+              <button type="button" class="btn btn--secondary" id="anonymous-signin">
+                <img class="btn__icon" alt="Anonymous icon" src="images/icon-anonymous.svg">
+                <span class="btn__text">
+                  <span class="btn__title">Post anonymously</span>
+                  <span class="btn__sub">No name or photo, just Anonymous</span>
+                </span>
+              </button>
+            </div>
+    
+            <!-- View 2: GitHub username -->
+            <form class="username" id="view-username" hidden novalidate>
+              <label class="username__label" for="github-username">GitHub username</label>
+              <div class="username__field">
+                <span class="username__prefix">github.com/</span>
+                <input class="username__input" id="github-username" name="username" type="text"
+                       autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+                       maxlength="39" aria-describedby="username-note">
+                <button type="submit" class="username__submit" id="find-me">
+                  <img class="username__spinner" src="images/saturn-loader.svg" alt="" width="20" height="20" hidden>
+                  <span class="username__submit-label">Find me</span>
+                </button>
+              </div>
+              <p class="username__note" id="username-note" aria-live="polite"
+                 data-default="Saturn only reads your public GitHub name and profile photo.">
+                Saturn only reads your public GitHub name and profile photo.
+              </p>
+    
+              <div class="profile" id="profile" hidden>
+                <img class="profile__avatar" id="profile-avatar" alt="" width="48" height="48">
+                <div class="profile__text">
+                  <p class="profile__name" id="profile-name"></p>
+                  <p class="profile__handle" id="profile-handle"></p>
+                </div>
+                <button type="button" class="profile__not-me" id="not-me">Not me</button>
+              </div>
+              <button type="button" class="username__enter" id="enter-saturn" hidden>Enter Saturn as <span id="user-name-insert"></span></button>
+    
+              <button type="button" class="username__back" id="back-to-choose">← Other ways to sign in</button>
+            </form>
           </div>
-          <button type="button" class="profile__not-me" id="not-me">Not me</button>
-        </div>
-        <button type="button" class="username__enter" id="enter-saturn" hidden>Enter Saturn as <span id="user-name-insert"></span></button>
-        
-        <button type="button" class="username__back" id="back-to-choose">← Other ways to sign in</button>
-      </form>
-    </div>
-  </section>
-</dialog>
+        </section>
+      </dialog>
 
   <!-- ==================== END PART 1 · Tai ==================== -->
 
@@ -242,11 +239,39 @@
   
         <section class="feed">
 
+          <!-- Dina: tag pills, shown instead of the orbit on tablet and phone -->
+          <div class="tag-pills">
+            <button type="button" class="pill-all is-active">All posts</button>
+            <span class="tag-pills-title">TOP TAGS</span>
+            <button type="button" class="pill pill-1">#FED28</button>
+            <button type="button" class="pill pill-2">#JS</button>
+            <button type="button" class="pill pill-3">#IDEAS</button>
+          </div>
+
           <!-- Dina: shows which tag is filtering the feed (hidden until a moon is clicked) -->
           <p id="tag-bar" class="tag-bar" hidden>
             Showing <b id="tag-bar-name"></b> ·
             <button type="button" id="show-all" class="show-all">Show all posts</button>
           </p>
+
+          <!-- PART 4 · FEED STATES · Dina · loading and error messages (css/feed.css + js/feed.js) -->
+          <div id="feed-state" class="feed-state">
+
+            <!-- Loading State -->
+            <div id="feed-loading" class="feed-loading" role="status" hidden>
+              <img src="images/saturn-loader.svg" alt="" width="84" height="84">
+              <p>Loading the class feed…</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="feed-error" class="feed-error" role="alert" hidden>
+              <h2>The feed didn't load</h2>
+              <p>Saturn couldn't reach the class feed. Check your connection and try again.</p>
+              <button type="button" id="feed-retry" class="feed-retry">Try again</button>
+            </div>
+
+          </div>
+          <!-- PART 4 · END OF FEED STATES · Dina · loading and error messages (css/feed.css + js/feed.js) -->
   
           <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>
   
@@ -318,12 +343,6 @@
         </section>
   
   </div>
-  <p id="empty-message" class="empty-message" hidden>No posts yet. Be the first to launch one.</p>
-
-  <!-- FEED STATES: loading, error, empty. Filled in by postbox.js (showState) -->
-  <div id="feed-state" aria-live="polite"></div>
-
-  <ul id="post-list" class="post-list">
       </section>
 
   
@@ -358,19 +377,6 @@
           </section>
       <!-- ==================== END TOP TAGS · Dina ==================== -->
   
-  
-      <!-- =========================================================
-           PART 4 · FEED STATES: LOADING, ERROR, EMPTY · Dina
-           css/feed.css + js/feed.js
-           Figma: https://www.figma.com/design/Hzs0J7b7mb54IQt1WeAd8m/Saturn?node-id=12-20
-           ========================================================= -->
-      <section id="feed-state">
-        <!-- Dina: your HTML here -->
-      </section>
-      <!-- ==================== END FEED STATES · Dina ==================== -->
-  
-      <section id="posts">
-      </section>
     </main>
   
   </div>
