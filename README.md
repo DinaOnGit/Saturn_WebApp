@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/saturn-logo.svg" alt="Saturn logo" width="88">
+   <img src="images/saturn-logo-animated.svg" alt="Saturn logo" width="88">
 </p>
 
 <h1 align="center">Saturn</h1>
