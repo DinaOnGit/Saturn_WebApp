@@ -27,7 +27,7 @@ async function loadTags() {
     chirps.forEach(function (chirp) {             // look at each post, one by one
       if (!chirp.tag) return;                     // no tag → skip
 
-      const cleanTag = chirp.tag.replace("#", "").trim().toUpperCase();   // "#js " → "JS"
+      const cleanTag = chirp.tag.replace("#", "").trim();
 
       if (cleanTag === "") return;                // empty → skip
       if (cleanTag.length > 5) return;            // too long → skip
@@ -88,8 +88,6 @@ const moons = document.querySelectorAll(".moon, .pill");   // all moons and pill
 moons.forEach(function (moon) {
   moon.addEventListener("click", function () {              // when a moon is clicked:
     let tag = moon.textContent.replace("#", "").trim();   //  "#FED28" → "FED28"
-    
-    if (tag !== "FED28") { tag = tag.toLowerCase(); } // most people typed tags in lowercase (FED28 in capitals)
     
     moons.forEach(function (otherMoon) {
         otherMoon.classList.remove("is-active");
