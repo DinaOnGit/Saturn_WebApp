@@ -103,7 +103,7 @@ function clearSearch() {
   searchInput.value = "";
   filterPosts();
 
-  if (window.innerWidth <= 768) {
+  if (window.innerWidth <= 999) {
     navbar.classList.remove("is-searching");
   } else {
     searchInput.focus();

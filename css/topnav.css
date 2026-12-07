@@ -176,7 +176,7 @@
 }
 
 /* MOBILE VIEW */
-@media (max-width: 768px) {
+@media (max-width: 999px) {
   #topnav .navbar {
     height: 64px;
     padding: 0 16px;
