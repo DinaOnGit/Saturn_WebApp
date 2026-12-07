@@ -91,14 +91,17 @@ moons.forEach(function (moon) {
     
     moons.forEach(function (otherMoon) {
         otherMoon.classList.remove("is-active");
+        otherMoon.setAttribute("aria-pressed", "false");
     });
     moon.classList.add("is-active");                        // …and put it on this one
+    moon.setAttribute("aria-pressed", "true");
 
     fetchChirps(tag);                                       // reload the feed with only that tag
 
     document.querySelector("#tag-bar-name").textContent = "#" + tag.toUpperCase();  // write the tag in the bar with #
     document.querySelector("#tag-bar").hidden = false;                // show the bar
     document.querySelector(".pill-all").classList.remove("is-active");
+    document.querySelector(".pill-all").setAttribute("aria-pressed", "false");
   });
 });
 
@@ -108,8 +111,10 @@ const showAll = document.querySelector("#show-all");
 showAll.addEventListener("click", function () {            // when it's clicked:
   moons.forEach(function (moon) {                          // take the ring off all moons
     moon.classList.remove("is-active");
+    moon.setAttribute("aria-pressed", "false");
   });
   document.querySelector(".pill-all").classList.add("is-active");
+  document.querySelector(".pill-all").setAttribute("aria-pressed", "true");
   document.querySelector("#tag-bar").hidden = true;        // hide the bar again
   fetchChirps();                                           // no tag → all posts
 });
