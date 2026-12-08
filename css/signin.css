@@ -342,7 +342,7 @@
       color: var(--text-primary);
     }
     #modal-signin[open] { display: flex; }
-    #modal-signin::backdrop { background: var(--surface-space); }
+    #modal-signin::backdrop { background-color: var(--surface-space); }
   
     #modal-signin > section { width: min(320px, 100%); min-width: 0; margin: auto; }
   
