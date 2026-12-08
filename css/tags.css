@@ -85,6 +85,7 @@
 	text-align: center;
 	font: var(--type-10-small-bold);
 	color: var(--text-soft);
+	text-transform: uppercase;
 }
 
 /* ---------- The movement: a Ferris wheel ---------- */
@@ -198,6 +199,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   cursor: pointer;
+  text-transform: uppercase;
 }
 
 .pill-all { color: var(--text-soft); text-transform: uppercase; }

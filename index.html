@@ -241,11 +241,11 @@
 
           <!-- Dina: tag pills, shown instead of the orbit on tablet and phone -->
           <div class="tag-pills">
-            <button type="button" class="pill-all is-active">All posts</button>
+            <button type="button" class="pill-all is-active" aria-pressed="true">All posts</button>
             <span class="tag-pills-title">TOP TAGS</span>
-            <button type="button" class="pill pill-1">#FED28</button>
-            <button type="button" class="pill pill-2">#JS</button>
-            <button type="button" class="pill pill-3">#IDEAS</button>
+            <button type="button" class="pill pill-1" aria-pressed="false">#FED28</button>
+            <button type="button" class="pill pill-2" aria-pressed="false">#JS</button>
+            <button type="button" class="pill pill-3" aria-pressed="false">#IDEAS</button>
           </div>
 
           <!-- Dina: shows which tag is filtering the feed (hidden until a moon is clicked) -->
@@ -368,9 +368,9 @@
               </button>
     
               <!-- THE PLATES (hula hoops): invisible, spin round, each carries one moon -->
-              <div class="plate plate-1"><button type="button" class="moon moon-purple"><span class="moon-tag">#FED28</span></button></div>
-              <div class="plate plate-2"><button type="button" class="moon moon-green"><span class="moon-tag">#JS</span></button></div>
-              <div class="plate plate-3"><button type="button" class="moon moon-blue"><span class="moon-tag">#IDEAS</span></button></div>
+              <div class="plate plate-1"><button type="button" class="moon moon-purple" aria-pressed="false"><span class="moon-tag">#FED28</span></button></div>
+              <div class="plate plate-2"><button type="button" class="moon moon-green" aria-pressed="false"><span class="moon-tag">#JS</span></button></div>
+              <div class="plate plate-3"><button type="button" class="moon moon-blue" aria-pressed="false"><span class="moon-tag">#IDEAS</span></button></div>
             </div>
     
             <p class="top-tags-note">Point at the orbit to pause it, and click a moon to filter.</p>
