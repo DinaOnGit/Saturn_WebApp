@@ -67,8 +67,8 @@ const ANON_AVATARS = [
     'images/anon-3.svg'
 ];
 
-const POSTS_PER_PAGE = 7;
-const MAX_LIKES = 20;   // a post can't get more likes than this
+const POSTS_PER_PAGE = 20;
+const MAX_LIKES = 1;   // a post can't get more likes than this
 
 let selectedButton = '';
 let allChirps = [];
